@@ -477,7 +477,7 @@ v1.0.0
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.ibo.oneplay" name="ONEPLAY IBO" version="2.4.1" provider-name="OnePlay">
+  <addon id="plugin.video.ibo.oneplay" name="ONEPLAY IBO" version="2.4.2" provider-name="OnePlay">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -487,8 +487,18 @@ v1.0.0
     <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
       <summary lang="pt_BR">ONEPLAY IBO para Kodi</summary>
-      <description lang="pt_BR">Painel por Device ID, Live/EPG, Filmes, Séries, Favoritos, failover, retomada e Cast.</description>
+      <description lang="pt_BR">ONEPLAY IBO para Kodi com painel por Device ID, TV ao vivo e EPG híbrido, filmes e séries com metadados inteligentes em português, capas, favoritos, histórico, retomada, próximo episódio, failover e Cast/DLNA.</description>
       <news>
+2.4.2 — HOMOLOGADO — 2026-11-29
+[COLOR lime]•[/COLOR] Metadados inteligentes de filmes, séries e episódios, com prioridade ao português do Brasil.
+[COLOR lime]•[/COLOR] Identificação por TMDB/IMDb, títulos oficiais, lançamentos regionais e recuperação de anos incorretos quando confirmados.
+[COLOR lime]•[/COLOR] Enriquecimento de sinopses, elenco, direção, estúdios, artes e informações de episódios.
+[COLOR lime]•[/COLOR] Carregamento antecipado por foco e cache persistente de metadados, sem consultas em massa.
+[COLOR lime]•[/COLOR] Compatibilidade restaurada com capas TMDB de tamanhos compostos e validação otimizada de imagens.
+[COLOR lime]•[/COLOR] Recuperação adaptativa de fontes Live HLS/TS e EPG híbrido com fallback XMLTV.
+[COLOR lime]•[/COLOR] Preservados painel, autenticação, heartbeat, failover DNS, Relay, favoritos, histórico, retomada e Próximo Episódio.
+[COLOR aquamarine]V11 homologada em Windows e Android; promoção para 2.4.2 sem novas alterações funcionais.[/COLOR]
+
 2.4.1 — HOMOLOGAÇÃO OPERACIONAL — 2026-11-26
 [COLOR lime]•[/COLOR] Home Anti-Flicker e carregamento rápido de detalhes e episódios.
 [COLOR lime]•[/COLOR] Arte híbrida, EPG progressivo e proteção da retomada VOD.
