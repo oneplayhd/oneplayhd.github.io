@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.ibo.oneplay"
        name="ONEPLAY IBO"
-       version="2.4.2"
+       version="2.4.3"
        provider-name="OnePlay">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -11,9 +11,21 @@
   </extension>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
-    <summary lang="pt_BR">ONEPLAY IBO para Kodi</summary>
-    <description lang="pt_BR">ONEPLAY IBO para Kodi com painel por Device ID, TV ao vivo e EPG híbrido, filmes e séries com metadados inteligentes em português, capas, favoritos, histórico, retomada, próximo episódio, failover e Cast/DLNA.</description>
+    <summary lang="pt_BR">ONEPLAY IBO para Kodi — TV ao vivo, filmes e séries</summary>
+    <description lang="pt_BR">ONEPLAY IBO para Kodi com acesso gerenciado por Device ID, TV ao vivo em HLS e MPEG-TS, suporte a FFmpeg Direct, buffer adaptativo, recuperação de fontes e EPG híbrido. Filmes e séries com metadados inteligentes em português, capas, busca, controle parental, favoritos, histórico, retomada e Próximo Episódio. Integração com painel, Heartbeat, failover DNS e Cast/DLNA.</description>
     <news>
+2.4.3 — HOMOLOGAÇÃO OPERACIONAL — 2026-12-01
+[COLOR lime]•[/COLOR] TV ao vivo: buffer MPEG-TS adaptativo, controle de fluxo e filtro de retrocessos temporais para reduzir repetição de cenas nas reconexões.
+[COLOR lime]•[/COLOR] Recuperação inteligente de HLS, com validação de sequência dos manifests e novas tentativas limitadas para segmentos indisponíveis.
+[COLOR lime]•[/COLOR] FFmpeg Direct: abertura MPEG-TS com leitura cURL e pré-carga adaptativa, mantendo a demultiplexação FFmpeg e o filtro temporal.
+[COLOR lime]•[/COLOR] Preservadas a reserva operacional TS, a proteção contra leitores simultâneos e a configuração do player padrão.
+[COLOR lime]•[/COLOR] Comunicação administrativa: prioridade para consultas essenciais, controle de concorrência e proteção contra indisponibilidade temporária do painel.
+[COLOR lime]•[/COLOR] Heartbeat e controle de acesso: recuperação do cadastro por Device ID e aplicação do bloqueio durante a reprodução, validados em campo no Android para Live HLS e VOD MP4.
+[COLOR lime]•[/COLOR] Mensagens de acesso mais compactas e contextualizadas; tratamento do aviso nativo de erro em tentativas Live malsucedidas.
+[COLOR lime]•[/COLOR] Busca com proteção parental, metadados em português, EPG híbrido, favoritos, histórico, retomada, Próximo Episódio e Cast/DLNA preservados.
+[COLOR lime]•[/COLOR] Compatibilidade com o painel V14.1, sem necessidade de atualização do APK ou do banco de dados.
+[COLOR aquamarine]Base V16 homologada operacionalmente em Windows e Android; promoção para 2.4.3 exclusivamente com atualização de versão e metadados.[/COLOR]
+
 2.4.2 — HOMOLOGADO — 2026-11-29
 [COLOR lime]•[/COLOR] Metadados inteligentes de filmes, séries e episódios, com prioridade ao português do Brasil.
 [COLOR lime]•[/COLOR] Identificação por TMDB/IMDb, títulos oficiais, lançamentos regionais e recuperação de anos incorretos quando confirmados.
