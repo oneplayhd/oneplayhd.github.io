@@ -477,7 +477,7 @@ v1.0.0
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.ibo.oneplay" name="ONEPLAY IBO" version="2.4.3" provider-name="OnePlay">
+  <addon id="plugin.video.ibo.oneplay" name="ONEPLAY IBO" version="2.4.4" provider-name="OnePlay">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -486,54 +486,29 @@ v1.0.0
     </extension>
     <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
-      <summary lang="pt_BR">ONEPLAY IBO para Kodi — TV ao vivo, filmes e séries</summary>
-      <description lang="pt_BR">ONEPLAY IBO para Kodi com acesso gerenciado por Device ID, TV ao vivo em HLS e MPEG-TS, suporte a FFmpeg Direct, buffer adaptativo, recuperação de fontes e EPG híbrido. Filmes e séries com metadados inteligentes em português, capas, busca, controle parental, favoritos, histórico, retomada e Próximo Episódio. Integração com painel, Heartbeat, failover DNS e Cast/DLNA.</description>
+      <summary lang="pt_BR">TV ao vivo, filmes e séries com capas e retomada.</summary>
+      <description lang="pt_BR">Navegação leve, capas em cache, busca, EPG e retomada. Melhorias na abertura de MP4s e integração ONEPLAY, com FFmpeg Direct e Cast/DLNA.</description>
       <news>
-2.4.3 — HOMOLOGAÇÃO OPERACIONAL — 2026-12-01
-[COLOR lime]•[/COLOR] TV ao vivo: buffer MPEG-TS adaptativo, controle de fluxo e filtro de retrocessos temporais para reduzir repetição de cenas nas reconexões.
-[COLOR lime]•[/COLOR] Recuperação inteligente de HLS, com validação de sequência dos manifests e novas tentativas limitadas para segmentos indisponíveis.
-[COLOR lime]•[/COLOR] FFmpeg Direct: abertura MPEG-TS com leitura cURL e pré-carga adaptativa, mantendo a demultiplexação FFmpeg e o filtro temporal.
-[COLOR lime]•[/COLOR] Preservadas a reserva operacional TS, a proteção contra leitores simultâneos e a configuração do player padrão.
-[COLOR lime]•[/COLOR] Comunicação administrativa: prioridade para consultas essenciais, controle de concorrência e proteção contra indisponibilidade temporária do painel.
-[COLOR lime]•[/COLOR] Heartbeat e controle de acesso: recuperação do cadastro por Device ID e aplicação do bloqueio durante a reprodução, validados em campo no Android para Live HLS e VOD MP4.
-[COLOR lime]•[/COLOR] Mensagens de acesso mais compactas e contextualizadas; tratamento do aviso nativo de erro em tentativas Live malsucedidas.
-[COLOR lime]•[/COLOR] Busca com proteção parental, metadados em português, EPG híbrido, favoritos, histórico, retomada, Próximo Episódio e Cast/DLNA preservados.
-[COLOR lime]•[/COLOR] Compatibilidade com o painel V14.1, sem necessidade de atualização do APK ou do banco de dados.
-[COLOR aquamarine]Base V16 homologada operacionalmente em Windows e Android; promoção para 2.4.3 exclusivamente com atualização de versão e metadados.[/COLOR]
+2.4.4 — 03/12/2026
+• C2 estável: verificação MP4 mais leve.
+• Preparação de MP4s com metadados grandes.
+• Navegação R5, capas em cache e tratamento de 406/429.
+• Retomada protegida e recuperação HLS/TS/VOD.
 
-2.4.2 — HOMOLOGADO — 2026-11-29
-[COLOR lime]•[/COLOR] Metadados inteligentes de filmes, séries e episódios, com prioridade ao português do Brasil.
-[COLOR lime]•[/COLOR] Identificação por TMDB/IMDb, títulos oficiais, lançamentos regionais e recuperação de anos incorretos quando confirmados.
-[COLOR lime]•[/COLOR] Enriquecimento de sinopses, elenco, direção, estúdios, artes e informações de episódios.
-[COLOR lime]•[/COLOR] Carregamento antecipado por foco e cache persistente de metadados, sem consultas em massa.
-[COLOR lime]•[/COLOR] Compatibilidade restaurada com capas TMDB de tamanhos compostos e validação otimizada de imagens.
-[COLOR lime]•[/COLOR] Recuperação adaptativa de fontes Live HLS/TS e EPG híbrido com fallback XMLTV.
-[COLOR lime]•[/COLOR] Preservados painel, autenticação, heartbeat, failover DNS, Relay, favoritos, histórico, retomada e Próximo Episódio.
-[COLOR aquamarine]V11 homologada em Windows e Android; promoção para 2.4.2 sem novas alterações funcionais.[/COLOR]
+2.4.3 — 01/12/2026
+• Buffer HLS/TS, FFmpeg Direct e proteção do heartbeat.
 
-2.4.1 — HOMOLOGAÇÃO OPERACIONAL — 2026-11-26
-[COLOR lime]•[/COLOR] Home Anti-Flicker e carregamento rápido de detalhes e episódios.
-[COLOR lime]•[/COLOR] Arte híbrida, EPG progressivo e proteção da retomada VOD.
-[COLOR lime]•[/COLOR] Sincronização automática dos temas e consulta de Portal sem alteração visual direta.
-[COLOR lime]•[/COLOR] Recuperação Live adaptativa e aviso de falha de reprodução.
-[COLOR yellow]•[/COLOR] Validação de campo específica da extensão adaptativa TS permanece pendente.
+2.4.2 — 29/11/2026
+• Metadados em português e compatibilidade de capas TMDB.
 
-2.4.0 — 2026-11-17
-[COLOR lime]•[/COLOR] Identidade Android persistente e proteção do Teste Automático cumulativas.
-[COLOR lime]•[/COLOR] PAUSE voluntário não aciona watchdog VOD; contagem reinicia no RESUME.
-[COLOR lime]•[/COLOR] Mantidos painéis, DNS, Relay V4/V5, Health, Up Next, histórico, cache e fallback.
-[COLOR yellow]•[/COLOR] Watchdog em stall real aguarda comprovação por teste de campo.
+2.4.1 — 26/11/2026
+• Telas mais rápidas, arte híbrida e EPG progressivo.
 
-2.3.9 HOMOLOGADO-FINAL
-[COLOR lime]•[/COLOR] Próximo episódio: padrão seguro no fim real e opções 30/45/60/90/120/180 s.
-[COLOR lime]•[/COLOR] Assistido e retomada independentes, com histórico persistente.
-[COLOR lime]•[/COLOR] Cache manual preserva capas, banners e artes já carregadas.
-[COLOR lime]•[/COLOR] Foco da lista de episódios preservado durante carregamento.
-[COLOR lime]•[/COLOR] Watchdog VOD reconhece retrocesso/seek sem falso encerramento.
-[COLOR lime]•[/COLOR] Fluxos de painel, failover, fallback, Relay, Cast/DLNA e heartbeat preservados.
-[COLOR lime]•[/COLOR] EPG Live dinâmico: informações do reprodutor atualizadas via updateInfoTag.
-[COLOR lime]•[/COLOR] Navegação, Back físico, Up Next, Relay, fallback, DNS, heartbeat e Cast/DLNA preservados.
-[COLOR aquamarine]Homologação da V9 como 2.3.9: 2026-10-18[/COLOR]
+2.4.0 — 17/11/2026
+• Identidade Android persistente e correção de pausa VOD.
+
+2.3.9 — 18/10/2026
+• Próximo episódio, histórico, retomada e capas.
     </news>
       <platform>all</platform>
       <license>proprietary</license>
