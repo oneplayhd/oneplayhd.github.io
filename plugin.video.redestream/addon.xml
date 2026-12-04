@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.redestream" name="RedeStream" version="1.2.0" provider-name="RedeStream">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="Default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">RedeStream - TMDB catalog with a Netflix-style interface</summary>
+        <summary lang="pt_BR">RedeStream - Catálogo TMDB com interface estilo Netflix</summary>
+        <description lang="en">Browse trending movies and TV shows from TMDB, search the full catalog, and play titles resolved from RedeCanais. The add-on ships its own WindowXML interface and needs no configuration.</description>
+        <description lang="pt_BR">Navegue pelos filmes e séries em alta do TMDB, pesquise no catálogo completo e reproduza títulos resolvidos do RedeCanais. O add-on inclui sua própria interface WindowXML e não precisa de configuração.</description>
+        <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
+        <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
+        <news>
+1.2.0
+• Tela inicial reformulada, com fileiras maiores e menos apertadas.
+• Nome, ano, nota e sinopse do título focado aparecem no topo.
+• Layout nativo em 720p e 1080i conforme a tela.
+• Fundo do destaque acompanha o item selecionado.
+
+1.1.0
+• Nova interface própria estilo Netflix (WindowXML).
+• Capa, fundo e ícone em PNG/JPG.
+• Reprodução RedeCanais com relay local de cabeçalhos.
+        </news>
+        <platform>all</platform>
+        <license>MIT</license>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+            <screenshot>resources/images/screenshot1.jpg</screenshot>
+            <screenshot>resources/images/screenshot2.jpg</screenshot>
+        </assets>
+    </extension>
+</addon>
