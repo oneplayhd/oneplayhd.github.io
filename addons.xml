@@ -664,7 +664,7 @@ v1.0.0
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.2" provider-name="OnePlay Team">
+  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.3" provider-name="OnePlay Team">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -674,15 +674,15 @@ v1.0.0
     <extension point="xbmc.addon.metadata">
       <summary lang="en">RedeStream - TMDB catalog with a Netflix-style interface</summary>
       <summary lang="pt_BR">RedeStream - Catálogo TMDB com interface estilo Netflix</summary>
-      <description lang="en">Browse trending movies and TV shows from TMDB, search the full catalog, and play titles resolved from RedeCanais. The add-on ships its own WindowXML interface and needs no configuration.</description>
-      <description lang="pt_BR">Navegue pelos filmes e séries em alta do TMDB, pesquise no catálogo completo e reproduza títulos resolvidos do RedeCanais. O add-on inclui sua própria interface WindowXML e não precisa de configuração.</description>
+      <description lang="en">Browse trending movies and TV shows from TMDB, search the full catalog, and play titles resolved from RedeCanais. A live TV tab lists RedeCanais channels and can mirror them to Chromecast or DLNA. The add-on ships its own WindowXML interface and needs no configuration.</description>
+      <description lang="pt_BR">Navegue pelos filmes e séries em alta do TMDB, pesquise no catálogo completo e reproduza títulos resolvidos do RedeCanais. Uma aba de canais ao vivo lista os canais do RedeCanais e permite espelhar para Chromecast ou DLNA. O add-on inclui sua própria interface WindowXML e não precisa de configuração.</description>
       <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
       <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
       <news>
-1.2.1
-• Home com cache persistente, carregamento paralelo em segundo plano e recuperação por seção.
-• Timeout de rede específico da Home; atualização sem trocar a janela nem o conteúdo em foco.
-• Registro nativo de último uso e layout preservados.
+1.2.3
+• Nova aba Canais com os canais de TV ao vivo do RedeCanais, busca por nome e lista com logos.
+• Reprodução HLS dos canais no Kodi com resolução do ticket do player a cada abertura e relay local para os cabeçalhos do CDN.
+• Botão Espelhar nos canais para Chromecast e DLNA, com relay HLS que reescreve playlist e segmentos na rede local.
         </news>
       <platform>all</platform>
       <license>MIT</license>
