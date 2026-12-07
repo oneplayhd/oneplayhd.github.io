@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.ibo.oneplay"
        name="ONEPLAY IBO"
-       version="2.4.4"
+       version="2.4.5"
        provider-name="OnePlay">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -11,29 +11,14 @@
   </extension>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
-    <summary lang="pt_BR">TV ao vivo, filmes e séries com capas e retomada.</summary>
-    <description lang="pt_BR">Navegação leve, capas em cache, busca, EPG e retomada. Melhorias na abertura de MP4s e integração ONEPLAY, com FFmpeg Direct e Cast/DLNA.</description>
+    <summary lang="pt_BR">TV, filmes e séries com retomada, capas e miniaturas em cache.</summary>
+    <description lang="pt_BR">Base estável oficial 2.4.5, validada no Windows e Android TV. Navegação leve, escolha de retomada e miniaturas atualizadas. Fontes instáveis podem falhar.</description>
     <news>
-2.4.4 — 03/12/2026
-• C2 estável: verificação MP4 mais leve.
-• Preparação de MP4s com metadados grandes.
-• Navegação R5, capas em cache e tratamento de 406/429.
-• Retomada protegida e recuperação HLS/TS/VOD.
-
-2.4.3 — 01/12/2026
-• Buffer HLS/TS, FFmpeg Direct e proteção do heartbeat.
-
-2.4.2 — 29/11/2026
-• Metadados em português e compatibilidade de capas TMDB.
-
-2.4.1 — 26/11/2026
-• Telas mais rápidas, arte híbrida e EPG progressivo.
-
-2.4.0 — 17/11/2026
-• Identidade Android persistente e correção de pausa VOD.
-
-2.3.9 — 18/10/2026
-• Próximo episódio, histórico, retomada e capas.
+2.4.5 estável oficial — 07/12/2026
+• Validada no Windows e Android TV.
+• Miniaturas atualizadas, capas em cache e escolha de retomada.
+• Saltos protegidos e melhorias anteriores preservados.
+• Cortes da origem e avisos de áudio/decodificação podem persistir.
     </news>
     <platform>all</platform>
     <license>proprietary</license>
