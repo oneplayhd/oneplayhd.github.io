@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.ibo.oneplay"
        name="ONEPLAY IBO"
-       version="2.4.5"
+       version="2.4.6"
        provider-name="OnePlay">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -11,14 +11,38 @@
   </extension>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
-    <summary lang="pt_BR">TV, filmes e séries com retomada, capas e miniaturas em cache.</summary>
-    <description lang="pt_BR">Base estável oficial 2.4.5, validada no Windows e Android TV. Navegação leve, escolha de retomada e miniaturas atualizadas. Fontes instáveis podem falhar.</description>
+    <summary lang="pt_BR">Canais ao vivo, filmes e séries no Kodi.</summary>
+    <description lang="pt_BR">TV ao vivo com guia de programação, filmes e séries com busca, favoritos, capas e retomada. Interface para controle remoto, integração com painel e transmissão para Chromecast e DLNA compatível.</description>
     <news>
-2.4.5 estável oficial — 07/12/2026
-• Validada no Windows e Android TV.
-• Miniaturas atualizadas, capas em cache e escolha de retomada.
-• Saltos protegidos e melhorias anteriores preservados.
-• Cortes da origem e avisos de áudio/decodificação podem persistir.
+2.4.6 C39 estável homologada — 10/12/2026
+• Temas e sincronização corrigidos; validada no Windows e na TV Box.
+• Retomada, capas e reprodução preservadas.
+
+2.4.5
+• Espelhamento, parada e próximo episódio confirmado no Chromecast.
+• Retomada em DLNA compatível e limpeza do estado da transmissão.
+
+2.4.4
+• Escolha de retomada, saltos protegidos e miniaturas dos episódios.
+• Preparação limitada de metadados MP4 para abertura.
+
+2.4.3
+• Recuperação HLS/TS, FFmpeg Direct, cache de capas e navegação otimizada.
+
+2.4.2
+• Metadados em português e cache por foco.
+
+2.4.1
+• Home, detalhes e episódios mais leves; sincronização dos temas.
+
+2.4.0
+• Identidade Android persistente e proteção da pausa VOD.
+
+2.3.9
+• Histórico, retomada, próximo episódio e EPG dinâmico.
+
+Limites: falhas da origem e dos receptores podem persistir.
+Histórico completo: docs/HISTORICO-REVISOES.txt.
     </news>
     <platform>all</platform>
     <license>proprietary</license>
