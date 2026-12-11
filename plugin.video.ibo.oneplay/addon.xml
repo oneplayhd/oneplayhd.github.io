@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.ibo.oneplay"
        name="ONEPLAY IBO"
-       version="2.4.6"
+       version="2.4.7"
        provider-name="OnePlay">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -14,9 +14,15 @@
     <summary lang="pt_BR">Canais ao vivo, filmes e séries no Kodi.</summary>
     <description lang="pt_BR">TV ao vivo com guia de programação, filmes e séries com busca, favoritos, capas e retomada. Interface para controle remoto, integração com painel e transmissão para Chromecast e DLNA compatível.</description>
     <news>
-2.4.6 C39 estável homologada — 10/12/2026
-• Temas e sincronização corrigidos; validada no Windows e na TV Box.
-• Retomada, capas e reprodução preservadas.
+2.4.7 estável homologada — 10/12/2026
+• Base C41: configurações unificadas e histórico de filmes corrigido.
+• Retomada, capas, temas e transmissão preservados.
+• Continuar assistindo pode exigir reabrir Filmes para atualizar.
+• Fontes e receptores mantêm suas limitações.
+
+2.4.6
+• Temas, sincronização, histórico e configurações consolidados.
+• Base validada com retomada, capas e espelhamento.
 
 2.4.5
 • Espelhamento, parada e próximo episódio confirmado no Chromecast.
