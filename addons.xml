@@ -679,7 +679,7 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.4" provider-name="OnePlay Team">
+  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.5" provider-name="OnePlay Team">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -689,11 +689,15 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
     <extension point="xbmc.addon.metadata">
       <summary lang="en">RedeStream - TMDB catalog with a Netflix-style interface</summary>
       <summary lang="pt_BR">RedeStream - Catálogo TMDB com interface estilo Netflix</summary>
-      <description lang="en">Browse trending movies and TV shows from TMDB, search the full catalog, and play titles resolved from RedeCanais. A live TV tab lists RedeCanais channels and can mirror them to Chromecast or DLNA. The add-on ships its own WindowXML interface and needs no configuration.</description>
-      <description lang="pt_BR">Navegue pelos filmes e séries em alta do TMDB, pesquise no catálogo completo e reproduza títulos resolvidos do RedeCanais. Uma aba de canais ao vivo lista os canais do RedeCanais e permite espelhar para Chromecast ou DLNA. O add-on inclui sua própria interface WindowXML e não precisa de configuração.</description>
+      <description lang="en">Browse trending movies and TV shows from TMDB, search the full catalog, and play titles resolved from RedeCanais. A live TV tab lists MultiCanaisHD channels and can mirror them to Chromecast or DLNA. The add-on ships its own WindowXML interface and needs no configuration.</description>
+      <description lang="pt_BR">Navegue pelos filmes e séries em alta do TMDB, pesquise no catálogo completo e reproduza títulos resolvidos do RedeCanais. Uma aba de canais ao vivo lista os canais do MultiCanaisHD e permite espelhar para Chromecast ou DLNA. O add-on inclui sua própria interface WindowXML e não precisa de configuração.</description>
       <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
       <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
       <news>
+1.2.5
+• Canais ao vivo migrados para outro servidor.
+• Seleção automática da Opção 1 em cada canal para não precisar trocar manualmente.
+• Suporte a resolução de iframe via ResolveURL (se instalado).
 1.2.4
 • Busca passa a tentar o título em português e em inglês (incluindo títulos alternativos e traduções do TMDB), com correspondência aproximada.
 • Suporte a avançar/retroceder (seek) em filmes e séries MP4 no Chromecast e no DLNA, com anúncio de byte seek e requisições Range no relay.
