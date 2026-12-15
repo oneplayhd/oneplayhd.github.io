@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.2.5" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.2.7" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -14,6 +14,12 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.2.7
+• DNS criptografado (DoH) para o add-on: contorna respostas forjadas e o sequestro da porta 53 pela operadora.
+• Opção em Configurações para desativar o DNS criptografado.
+1.2.6
+• Android: mantém tela, CPU e Wi-Fi ativos durante o espelhamento para o relay não falhar quando o celular apaga a tela.
+• Opção em Configurações para desativar a manutenção de tela.
 1.2.5
 • Canais ao vivo migrados para outro servidor.
 • Seleção automática da Opção 1 em cada canal para não precisar trocar manualmente.
