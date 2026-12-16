@@ -684,7 +684,7 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.8" provider-name="OnePlay Team">
+  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.11" provider-name="OnePlay Team">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -699,6 +699,12 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
       <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
       <news>
+1.2.11
+• Home: apenas a fileira em foco exibe o contorno vermelho de seleção; a outra fileira fica sem seleção visível, como no catálogo.
+1.2.10
+• Home: o contorno vermelho de foco volta a ficar por fora da capa, colado na borda, igual aos menus Filmes e Séries.
+1.2.9
+• Home: o contorno vermelho de foco dos filmes e séries agora aparece na frente da capa, como nos menus Filmes e Séries.
 1.2.8
 • Aba Canais corrigida: a lista do MultiCanaisHD volta a carregar após a troca de domínio do site.
 • O parser aceita qualquer domínio e aprende a base atual pelos links, sem exigir o host antigo.
