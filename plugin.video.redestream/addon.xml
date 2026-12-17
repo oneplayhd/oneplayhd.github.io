@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.2.14" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.2.15" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -14,6 +14,10 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.2.15
+• Busca de filmes corrigida: lançamentos que aparecem no RedeCanais sem ano no resultado, como Vingadores: Doutor Destino, voltam a ser encontrados.
+• O parser reconhece resultados no formato "Título - 1080p (Dublado/Legendado)" e links terminados em .html?audio=...
+• Fluxo completo validado para Vingadores: Doutor Destino: TMDB, busca no RedeCanais, player e MP4 assinado do CDN.
 1.2.14
 • Aba Canais corrigida: o site do MultiCanais mudou de domínio e de layout, e a lista de canais voltou a carregar (145 canais).
 • O parser aceita os novos cartões com barra final no link, nome em &lt;strong&gt; e logo em imagem; mantém compatibilidade com o layout antigo.
