@@ -684,7 +684,7 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.11" provider-name="OnePlay Team">
+  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.13" provider-name="OnePlay Team">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -699,6 +699,14 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
       <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
       <news>
+1.2.13
+• Canais ao vivo: a playlist é baixada em segundo plano enquanto a janela "Abrindo canal..." aparece, então o player recebe a lista na hora sem esperar o CDN.
+• O relay reaproveita a playlist recém-baixada e, se o CDN falhar, usa a última playlist válida em vez de devolver 502.
+• Segmentos ganham nova tentativa em falha transitória e cada conexão ao CDN tem tempo limite, evitando travamentos longos.
+• Diagnóstico no kodi.log: tempos de DNS, conexão e TLS até o CDN e falhas do relay.
+1.2.12
+• Canais ao vivo corrigidos: o CDN do MultiCanais passou a exigir o Referer do player e devolvia 503 sem ele, por isso só abria no navegador.
+• O relay agora tenta a playlist novamente em falhas transitórias do CDN.
 1.2.11
 • Home: apenas a fileira em foco exibe o contorno vermelho de seleção; a outra fileira fica sem seleção visível, como no catálogo.
 1.2.10
