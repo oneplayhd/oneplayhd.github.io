@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.2.15" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.2.17" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.inputstreamhelper"/>
     </requires>
     <extension point="xbmc.python.script" library="Default.py">
         <provides>video</provides>
@@ -14,6 +15,13 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.2.17
+• Dependência do InputStream Helper no addon.xml sem versão fixa: o Kodi usa a versão mais recente disponível no repositório.
+1.2.16
+• Canais ao vivo: a reprodução no Kodi agora usa InputStream Adaptive para HLS, ativado pelo InputStream Helper, indicado para o Kodi 22 Piers.
+• O add-on verifica, habilita e instala o inputstream.adaptive pelo InputStream Helper; se não for possível, volta ao player nativo.
+• Quando o relay local não está disponível, os cabeçalhos do CDN vão nas propriedades do InputStream Adaptive em vez do sufixo da URL.
+• Nova dependência no addon.xml: script.module.inputstreamhelper 0.6.0 ou superior. Filmes e espelhamento não mudam.
 1.2.15
 • Busca de filmes corrigida: lançamentos que aparecem no RedeCanais sem ano no resultado, como Vingadores: Doutor Destino, voltam a ser encontrados.
 • O parser reconhece resultados no formato "Título - 1080p (Dublado/Legendado)" e links terminados em .html?audio=...
