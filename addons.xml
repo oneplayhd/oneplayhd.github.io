@@ -686,7 +686,7 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.21" provider-name="OnePlay Team">
+  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.22" provider-name="OnePlay Team">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
       <import addon="script.module.inputstreamhelper"/>
@@ -703,6 +703,10 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
       <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
       <news>
+1.2.22
+• Canais ao vivo: corrigida a abertura dos canais cuja Opção 1 passou a ser o player rdcanais.pro/embedzaum.st, que responde com JavaScript ofuscado em vez da página do player.
+• O add-on agora lê todas as opções data-player-url, prioriza o player ebtv2.lat (que ainda entrega o m3u8 em HTML simples) e tenta as demais opções em sequência até encontrar o stream.
+• Se nenhuma opção expuser o stream, o canal é reportado como indisponível em vez de enviar o HTML do player ao Kodi.
 1.2.21
 • Servidor de mídia: a lista de canais (e de filmes/séries) agora é atualizada na TV imediatamente ao adicionar ou remover itens.
 • O UpdateID do ContentDirectory passou a ser monotônico e persistente, mudando a cada alteração da biblioteca (mesmo em adições seguidas no mesmo segundo).
