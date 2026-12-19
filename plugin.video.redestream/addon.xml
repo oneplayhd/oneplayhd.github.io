@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.2.17" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.2.20" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.inputstreamhelper"/>
@@ -7,6 +7,7 @@
     <extension point="xbmc.python.script" library="Default.py">
         <provides>video</provides>
     </extension>
+    <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="en">RedeStream - TMDB catalog with a Netflix-style interface</summary>
         <summary lang="pt_BR">RedeStream - Catálogo TMDB com interface estilo Netflix</summary>
@@ -15,6 +16,19 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.2.20
+• Wake lock ampliado: no Android a tela (e o Wi-Fi/CPU) permanece ativa enquanto o add-on está aberto, não apenas durante o espelhamento.
+• O bloqueio é liberado ao sair do add-on; durante um espelhamento o motivo "cast" é somado ao motivo "ui" sem conflito.
+• Opção renomeada para "Manter tela e rede ativas durante o uso do add-on e o espelhamento".
+1.2.19
+• O servidor DLNA agora aparece na lista de mídias da TV com o aparelho de origem: "RedeStream - PC (nome do PC)", "RedeStream - Android", "RedeStream - Mac", "RedeStream - Linux" etc.
+• Cada dispositivo usa um identificador próprio (UUID persistente no perfil), evitando conflito quando o RedeStream está instalado em mais de um aparelho na mesma rede.
+• A tela Minhas Mídias também mostra o nome do aparelho e o endereço do servidor.
+1.2.18
+• Nova opção Minhas Mídias no menu principal e botão Adicionar Mídia/Remover Mídia nos detalhes de filmes, séries, episódios e canais.
+• Servidor DLNA/UPnP integrado ao add-on: a TV encontra o RedeStream como um servidor de mídia e reproduz os itens adicionados, inclusive canais ao vivo em MPEG-TS.
+• O servidor roda como serviço do Kodi e continua ativo com a interface do add-on fechada.
+• Os títulos são resolvidos na hora de servir, com renovação automática de links assinados e envio do Referer/User-Agent do CDN.
 1.2.17
 • Dependência do InputStream Helper no addon.xml sem versão fixa: o Kodi usa a versão mais recente disponível no repositório.
 1.2.16
