@@ -477,6 +477,72 @@ v1.0.0
       </assets>
     </extension>
   </addon>
+  <addon id="plugin.video.ibo.oneplay" name="ONEPLAY IBO" version="2.4.8" provider-name="OnePlay">
+    <requires>
+      <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+      <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="pt_BR">Canais ao vivo, filmes e séries no Kodi.</summary>
+      <description lang="pt_BR">TV ao vivo com guia de programação, filmes e séries com busca, favoritos, capas e retomada. Interface para controle remoto, integração com painel e transmissão para Chromecast e DLNA compatível.</description>
+      <news>
+2.4.8 C57 homologada — 19/12/2026
+• Descoberta Chromecast pesquisa novos receptores mesmo com cache válido.
+• Windows: descoberta, transmissão e parada verificadas em Chromecast e DLNA.
+• Favoritos marcados na categoria após failover e ao voltar do player.
+• Windows: estrela, retomada e bloqueio por PIN validados na DNS 2.
+• Android TV 11 (G7mini): failover, favoritos nas categorias e retomada validados.
+• Continuar assistindo confirma filmes e episódios na DNS alternativa do mesmo portal e conta.
+• Séries: favoritos e estrela preservados após retomar e parar, com validação no Windows na DNS 2.
+
+2.4.7
+• Home atualiza conectados e modo automaticamente. Temas TMDB com capas maiores e sinopses alinhadas.
+• Favoritos confirmados após a troca de DNS, com estrela na lista e na categoria.
+
+2.4.6
+• Temas, sincronização, histórico e configurações consolidados.
+• Base validada com retomada, capas e espelhamento.
+
+2.4.5
+• Espelhamento, parada e próximo episódio confirmado no Chromecast.
+• Retomada em DLNA compatível e limpeza do estado da transmissão.
+
+2.4.4
+• Escolha de retomada, saltos protegidos e miniaturas dos episódios.
+• Preparação limitada de metadados MP4 para abertura.
+
+2.4.3
+• Recuperação HLS/TS, FFmpeg Direct, cache de capas e navegação otimizada.
+
+2.4.2
+• Metadados em português e cache por foco.
+
+2.4.1
+• Home, detalhes e episódios mais leves; sincronização dos temas.
+
+2.4.0
+• Identidade Android persistente e proteção da pausa VOD.
+
+2.3.9
+• Histórico, retomada, próximo episódio e EPG dinâmico.
+
+Limites: falhas da origem e dos receptores podem persistir.
+Histórico completo: docs/HISTORICO-REVISOES.txt.
+    </news>
+      <platform>all</platform>
+      <license>proprietary</license>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>fanart.jpg</fanart>
+        <screenshot>resources/images/screenshot-1.jpg</screenshot>
+        <screenshot>resources/images/screenshot-2.jpg</screenshot>
+        <screenshot>resources/images/screenshot-3.jpg</screenshot>
+      </assets>
+    </extension>
+  </addon>
   <addon id="plugin.video.iptvpremium.matrix" name="[B]IPTV PREMIUM[/B]" version="1.0.1.matrix.1" provider-name="Equipe OnePlay">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
