@@ -686,7 +686,7 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.22" provider-name="OnePlay Team">
+  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.24" provider-name="OnePlay Team">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
       <import addon="script.module.inputstreamhelper"/>
@@ -703,6 +703,15 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
       <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
       <news>
+1.2.24
+• Servidor de mídia: corrigida a lista de canais vazia em TVs LG/webOS (e outros aparelhos DLNA que só analisam o primeiro &lt;res&gt;). Para esses aparelhos o canal volta a anunciar primeiro o MPEG-TS contínuo (video/mp2t), mantendo o HLS como segunda opção.
+• O Roku Media Player continua recebendo o HLS (application/vnd.apple.mpegurl) como primeiro &lt;res&gt;, detectado pelo User-Agent (Roku/DVP).
+• O servidor registra no kodi.log (debug) cada ação SOAP recebida com o User-Agent do aparelho, para diagnóstico de TVs.
+1.2.23
+• Servidor de mídia: canais ao vivo agora são anunciados e servidos como HLS (.m3u8, application/vnd.apple.mpegurl), formato aceito pelo Roku Media Player e pela maioria das TVs; um segundo endereço mantém o MPEG-TS contínuo (video/mp2t) para aparelhos antigos.
+• A playlist HLS é reescrita pelo próprio servidor DLNA, que também encaminha os segmentos para a TV sem expor os cabeçalhos do CDN e sem exigir redirecionamento.
+• Itens já adicionados em bibliotecas antigas continuam funcionando após atualizar (migração automática de entradas legadas e preservação do UUID do aparelho).
+• Links assinados vencidos passam a ser renovados antes da reprodução; em falha do CDN o servidor renova e tenta uma vez, com espera de 90 segundos entre novas tentativas de renovação malsucedidas.
 1.2.22
 • Canais ao vivo: corrigida a abertura dos canais cuja Opção 1 passou a ser o player rdcanais.pro/embedzaum.st, que responde com JavaScript ofuscado em vez da página do player.
 • O add-on agora lê todas as opções data-player-url, prioriza o player ebtv2.lat (que ainda entrega o m3u8 em HTML simples) e tenta as demais opções em sequência até encontrar o stream.
