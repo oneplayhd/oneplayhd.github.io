@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.2.24" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.2.25" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.inputstreamhelper"/>
@@ -16,6 +16,13 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.2.25
+• Canais ao vivo: a fonte de canais agora é o Velo Play (fastcdn.bond/velo/tv), que
+  devolve 471 canais brasileiros em HLS (index.m3u8) com logo, pôster e resolução.
+  A lista antiga do MultiCanais (multicanais.im) foi removida; não há mais scraping
+  de páginas de player nem dependência de iframes ofuscados.
+• O cliente da API do Velo Play (resources/lib/velo_client.py) cadastra o dispositivo,
+  faz login, renova o token automaticamente e resolve a URL HLS de cada canal.
 1.2.24
 • Servidor de mídia: corrigida a lista de canais vazia em TVs LG/webOS (e outros aparelhos DLNA que só analisam o primeiro &lt;res&gt;). Para esses aparelhos o canal volta a anunciar primeiro o MPEG-TS contínuo (video/mp2t), mantendo o HLS como segunda opção.
 • O Roku Media Player continua recebendo o HLS (application/vnd.apple.mpegurl) como primeiro &lt;res&gt;, detectado pelo User-Agent (Roku/DVP).
