@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.2.29" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.2.38" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.inputstreamhelper"/>
@@ -11,11 +11,29 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="en">RedeStream - TMDB catalog with a Netflix-style interface</summary>
         <summary lang="pt_BR">RedeStream - Catálogo TMDB com interface estilo Netflix</summary>
-        <description lang="en">Browse trending movies and TV shows from TMDB, search the full catalog, and play titles resolved from RedeCanais. A live TV tab lists MultiCanaisHD channels and can mirror them to Chromecast or DLNA. The add-on ships its own WindowXML interface and needs no configuration.</description>
-        <description lang="pt_BR">Navegue pelos filmes e séries em alta do TMDB, pesquise no catálogo completo e reproduza títulos resolvidos do RedeCanais. Uma aba de canais ao vivo lista os canais do MultiCanaisHD e permite espelhar para Chromecast ou DLNA. O add-on inclui sua própria interface WindowXML e não precisa de configuração.</description>
+        <description lang="en">Browse trending movies and TV shows from TMDB, search the full catalog, and play titles resolved from RedeCanais (with Doramas Online as fallback). A Novelas tab follows the NoveFlix catalog and chapters, a live TV tab lists Velo Play channels, and movies, episodes, novelas and channels can be mirrored to Chromecast/DLNA or shared through the built-in DLNA server. The add-on ships its own WindowXML interface and needs no configuration.</description>
+        <description lang="pt_BR">Navegue pelos filmes e séries em alta do TMDB, pesquise no catálogo completo e reproduza títulos resolvidos do RedeCanais (com Doramas Online como alternativa). Uma aba de Novelas acompanha o catálogo e os capítulos do NoveFlix, uma aba de canais ao vivo lista os canais do Velo Play e filmes, episódios, novelas e canais podem ser espelhados para Chromecast/DLNA ou compartilhados pelo servidor DLNA integrado. O add-on inclui sua própria interface WindowXML e não precisa de configuração.</description>
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.2.38
+• Corrigida a capa das novelas (e séries) no servidor DLNA: as pastas de cada
+  título em Novelas/Séries agora anunciam a capa (albumArtURI), e os pôsteres
+  WebP do NoveFlix são entregues em JPEG compatível com as TVs.
+1.2.37
+• Novelas abertas pela busca de Séries ou pela busca global do TMDB agora
+  reproduzem os capítulos do NoveFlix: séries que são novelas no acervo abrem
+  direto a lista de capítulos (com sinopse/pôster do TMDB quando disponíveis),
+  e novelas que o TMDB não conhece entram nos resultados da busca.
+• Reprodução e espelhamento de séries do TMDB usam os capítulos do NoveFlix
+  como alternativa quando o RedeCanais não encontra o título.
+1.2.36
+• Nova aba Novelas no menu principal: catálogo e capítulos do site NoveFlix
+  (noveflix.plus), com busca pelo título e capítulos numerados conforme o site.
+  Cada capítulo é resolvido pelo player (liberar.php -> MP4_URL) com sessão
+  isolada para não falhar no capítulo seguinte.
+• Novelas também podem ser adicionadas em Minhas Mídias, espelhadas
+  (Chromecast/DLNA) e servidas pelo servidor DLNA.
 1.2.26
 • Segunda opção de fontes para filmes e séries: o add-on agora tenta o Doramas Online
   (doramasonline.net) como alternativa quando um título não é encontrado no RedeCanais.
