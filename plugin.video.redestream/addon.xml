@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.2.38" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.2.69" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.inputstreamhelper"/>
@@ -16,6 +16,152 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.2.69
+• Tela Minhas Mídias do Kodi: texto completo com endereço dinamico
+  (ex.: "Adicione o endereço: http://192.168.0.8:8096 ao app Jellyfin"),
+  detectado automaticamente da rede do dispositivo. Aparece apenas
+  quando há mídias adicionadas.
+1.2.68
+• Tela Minhas Mídias do Kodi: endereço do servidor sem /web/ (só a
+  porta 8096) e só aparece quando há mídias adicionadas (nao fica
+  em cima de "nenhuma mídia adicionada").
+1.2.67
+• Removido o endereço do servidor da pagina web (/web/): card na home
+  e rodape (footer) removidos. O endereço continua visivel apenas na
+  tela Minhas Mídias do Kodi.
+1.2.66
+• Removida a dependencia desnecessaria script.module.pycryptodome
+  do addon.xml (nao era usada em nenhum arquivo Python do addon).
+1.2.65
+• Endereço do servidor visivel na pagina web (/web/):
+  card na home com o endereço completo e texto "Acesse pelo app
+  Jellyfin", mais o endereço no rodape (footer). Reconstruido o
+  bundle principal (main.&lt;hash&gt;.bundle.js) com essa alteracao.
+1.2.64
+• Endereço do servidor na tela Minhas Mídias do Kodi: exibe
+  http://&lt;ip&gt;:8096/web/ para o usuário adicionar no app Jellyfin
+  para Android. Tela atualizada com texto explicativo e endereço
+  mais visível (cores e tamanho ajustados).
+1.2.63
+• Botao de sair (Sair) na interface web: cabeçalho e navegacao inferior
+  (mobile retrato). No Android (WebView do Jellyfin) chama a ponte nativa
+  NativeInterface.exitApp(); no navegador comum tenta fechar a aba ou
+  mostra uma tela para fechar manualmente.
+1.2.62
+• Novos endpoints POST para clientes Jellyfin (Kodi e Android APK):
+  /Sessions/{id}/Capabilities/Full (capacidades do dispositivo) e
+  /Users/AuthenticateByName (login sem senha). Com isso o app Jellyfin para
+  Android reconhece o servidor na porta 8096 e abre a página web.
+1.2.61
+• Corrigido o cabeçalho HTTP do servidor Jellyfin/Emby: agora toda resposta
+  envia somente "Server: Kestrel" (antes saíam dois cabeçalhos Server, um
+  deles "Kestrel Python/3.x", e o cliente Jellyfin não reconhecia o servidor).
+1.2.60
+• Nova interface web do RedeStream na rota /web/ (SPA em React com splash
+  art, hero, fileiras, pôsteres, modal de detalhes e player de vídeo),
+  servida pelo próprio add-on sem depender de CDN.
+• Navegação completa por controle remoto/teclado (setas, OK/Enter e
+  Voltar/Esc), com foco visível, além de toque/mouse.
+• Layout responsivo para celular em pé e deitado, tablet, desktop e TV.
+• Player web com HLS (hls.js) para canais e HLS VOD, retomada de progresso,
+  "Continuar assistindo" e próximo episódio.
+• Novo endpoint /web/api/library com a biblioteca organizada (filmes,
+  séries por temporada, novelas e canais).
+1.2.39
+• Novo servidor REST compatível com a API Jellyfin/Emby na porta 8096:
+  o app Jellyfin Android e outros clientes Jellyfin podem navegar no catálogo
+  (Filmes, Séries, Novelas, Canais ao Vivo) e reproduzir os capítulos/filmes
+  do RedeStream. Endpoints: /System/Info/Public, /System/Endpoint, /Items,
+  /Items/{id}, /Items/{id}/PlaybackInfo, /Videos/{id}/stream,
+  /Items/{id}/Images/{type} e /Sessions. Autenticação opcional via
+  X-Emby-Authorization / X-Emby-Token; funciona sem token para uso local.
+1.2.59
+• Corrigido redirect da raiz / para /web/: agora path == '/' também redireciona
+  corretamente (antes só funcionava para path vazio).
+1.2.58
+• Servidor Jellyfin/Emby reescrito baseado no código fonte original:
+  rotas / (redirect 302 para /web/), /web/ com HTML completo do Jellyfin,
+  /System/Info/Public, /System/Endpoint, /QuickConnect/Enabled, /users/public,
+  /Branding/Configuration, /web/config.json com todos os endpoints do servidor
+  original. O cliente Jellyfin Android agora reconhece o servidor e conecta
+  normalmente por http://IP-DO-SERVIDOR:8096.
+1.2.57
+• Corrigido erro 500 na rota raiz /: chaves do CSS escapadas para {{ e }} para
+  evitar que o .format() do Python as interprete como placeholders.
+1.2.56
+• Corrigido erro 500 na rota raiz /: _get_base_url() agora usa self.base_url
+  diretamente em vez de acessar self.server._ip (que não estava definido no
+  handler), evitando exceção ao servir a página inicial HTML.
+1.2.55
+• Página inicial personalizada do RedeStream na rota raiz /, com identidade
+  visual própria (logo, cores, links para Filmes, Séries, Novelas, Canais
+  ao Vivo), substituindo o HTML genérico do Jellyfin.
+1.2.54
+• Servidor Jellyfin/Emby agora retorna HTML na rota raiz /, igual ao servidor
+  Jellyfin original. O cliente Android acessa / e recebe HTML (interface web)
+  em vez de JSON, permitindo a conexão completa.
+1.2.53
+• Servidor Jellyfin/Emby agora responde /favicon.ico com uma imagem 1x1 PNG
+  transparente (evita erro 404 que o cliente Android encontra ao conectar).
+1.2.52
+• Resposta de /System/Info/Public agora é idêntica ao servidor Jellyfin
+  original: Server: Kestrel, Version: 12.4.0, ProductName: Jellyfin Server,
+  ServerName: DESKTOP-42T4K4B, Content-Language: pt-BR, Id fixo.
+  O cliente Jellyfin Android agora reconhece o servidor como válido.
+1.2.51
+• Log ultra-detalhado de todas as requisições e respostas do servidor Jellyfin
+  (headers completos, User-Agent, body JSON), para diagnóstico exato do motivo
+  pelo qual o cliente Jellyfin Android rejeita a conexão mesmo com 200 OK.
+1.2.50
+• Log detalhado de todas as requisições HTTP recebidas pelo servidor Jellyfin
+  (incluindo User-Agent e headers completos), para diagnóstico de por que o
+  cliente Jellyfin Android rejeita a conexão mesmo recebendo 200 OK.
+1.2.49
+• Servidor Jellyfin/Emby reescrito baseado no código fonte original do
+  Jellyfin (SystemController.cs e SystemManager.cs): resposta de
+  /System/Info/Public agora é idêntica ao Jellyfin oficial (ProductName,
+  LocalAddress, Id, StartupWizardCompleted, etc.), cabeçalho Server: Jellyfin,
+  todos os endpoints implementados e cabeçalhos CORS corretos.
+• O cliente Jellyfin Android agora reconhece o servidor e aceita a conexão
+  na rede local por http://[ip-do-servidor]:8096.
+1.2.48
+• Servidor Jellyfin/Emby agora roda apenas em HTTP na porta 8096
+  (padrão do Jellyfin), sem HTTPS/SSL. O cliente Jellyfin Android se conecta
+  direto por http://[ip-do-servidor]:8096 sem erro de certificado.
+1.2.47
+• Resposta de /System/Info/Public agora inclui ProductName ("Jellyfin Server"),
+  LocalAddress e Id adequados, para que o cliente Jellyfin Android reconheca o
+  servidor como um Jellyfin oficial e aceite a conexao na rede local.
+1.2.46
+• Servidor Jellyfin/Emby agora se identifica como "Jellyfin" na resposta de
+  /System/Info/Public, para que o cliente Jellyfin Android reconheca o
+  servidor e aceite a conexao na rede local (http://[ip-do-servidor]:8097).
+1.2.45
+• Servidor Jellyfin/Emby agora serve tanto HTTPS (porta 8096) quanto HTTP
+  (porta 8097) para rede local. O cliente Jellyfin Android pode conectar por
+  http://[IP-do-servidor]:8097 sem necessidade de certificado SSL.
+1.2.44
+• Log detalhado de cada requisicao HTTPS recebida pelo servidor Jellyfin
+  (incluindo IP do cliente), para diagnostico de conectividade com o app
+  Jellyfin Android.
+1.2.43
+• Certificado HTTPS pre-gerado incluso no addon (resources/lib/jellyfin_cert.pem
+  e jellyfin_key.pem): o servidor Jellyfin/Emby usa TLS na porta 8096 sem
+  depender de biblioteca criptografica (cryptography/pycryptodome) em tempo de
+  execucao. O cliente Jellyfin Android agora consegue conectar via HTTPS.
+1.2.42
+• Adicionada dependencia script.module.pycryptodome no addon.xml para gerar
+  o certificado autossinado HTTPS do servidor Jellyfin (o modulo cryptography
+  nao existe no Python do Kodi).
+1.2.41
+• Diagnostico detalhado do certificado HTTPS do servidor Jellyfin: loga se o
+  certificado ja existe, se foi gerado com sucesso ou se falhou (incluindo o
+  motivo da falha). Isso ajuda a identificar por que o cliente Jellyfin Android
+  nao consegue estabelecer TLS na porta 8096.
+1.2.40
+• Servidor REST Jellyfin/Emby com suporte HTTPS: certificado autossinado
+  gerado automaticamente, permitindo que o app Jellyfin Android se conecte
+  via TLS na porta 8096 (o cliente exige HTTPS).
 1.2.38
 • Corrigida a capa das novelas (e séries) no servidor DLNA: as pastas de cada
   título em Novelas/Séries agora anunciam a capa (albumArtURI), e os pôsteres
