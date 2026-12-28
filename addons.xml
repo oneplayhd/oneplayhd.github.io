@@ -687,7 +687,7 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       </assets>
     </extension>
   </addon>
-  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.69" provider-name="OnePlay Team">
+  <addon id="plugin.video.redestream" name="RedeStream" version="1.2.70" provider-name="OnePlay Team">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
       <import addon="script.module.inputstreamhelper"/>
@@ -704,6 +704,10 @@ Histórico completo: docs/HISTORICO-REVISOES.txt.
       <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
       <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
       <news>
+1.2.70
+• Servidor Media/DLNA agora inicia junto com o Jellyfin (portas 8200+)
+  quando o addon abre, e para ao fechar. Assim o app Jellyfin (8096)
+  e TVs/dispositivos DLNA funcionam ao mesmo tempo.
 1.2.69
 • Tela Minhas Mídias do Kodi: texto completo com endereço dinamico
   (ex.: "Adicione o endereço: http://192.168.0.8:8096 ao app Jellyfin"),
