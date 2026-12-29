@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.2.70" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.3.3" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.inputstreamhelper"/>
@@ -16,10 +16,119 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
-1.2.70
-• Servidor Media/DLNA agora inicia junto com o Jellyfin (portas 8200+)
-  quando o addon abre, e para ao fechar. Assim o app Jellyfin (8096)
-  e TVs/dispositivos DLNA funcionam ao mesmo tempo.
+1.3.3
+• Corrigido travamento na inicialização do Kodi: o domínio agora é resolvido
+  apenas na primeira busca/reprodução (não no import dos módulos), evitando
+  atraso de 8+ segundos ao abrir o addon.
+• O domain_resolver usa timeouts menores (5s) para não travar a interface.
+1.3.2
+• O domain_resolver não rejeita mais um domínio do NoveFlix se uma página
+  de capítulo retornar 404 (capítulo não existe), evitando que o catálogo
+  de novelas fique vazio quando o domínio da home funciona mas o capítulo
+  de teste não existe.
+1.3.1
+• O domain_resolver agora também testa se páginas de capítulo carregam
+  corretamente para o NoveFlix (não apenas a home). Isso corrige o erro
+  HTTP 403 ao reproduzir capítulos de novelas quando o domínio responde
+  200 na home mas o player/liberar está bloqueado.
+• Mais domínios alternativos adicionados para o NoveFlix.
+1.3.0
+• O domain_resolver agora também testa se uma página de episódio carrega
+  corretamente para o Doramas Online (não apenas a home). Isso corrige o
+  erro HTTP 403 ao reproduzir capítulos de novelas quando o domínio
+  responde 200 na home mas o player iframe está bloqueado.
+• Mais domínios alternativos adicionados para o Doramas Online.
+1.2.99
+• Mudado diálogo de busca de "Buscando no RedeCanais..." para
+  "Buscando no servidor...", pois o título pode vir de qualquer
+  fonte (RedeCanais, Doramas Online ou NoveFlix).
+1.2.98
+• O domain_resolver agora testa o endpoint de resolve do RedeCanais
+  (não apenas a página inicial). Se o domínio responder 200 na home
+  mas 403 no resolve, é considerado bloqueado e o próximo domínio
+  da lista é testado automaticamente.
+• Isso corrige o erro 403 ao reproduzir filmes quando o domínio
+  cacheado (redecanais.bingo) responde 200 na home mas bloqueia
+  o endpoint /player3/server.php?action=resolve.
+1.2.97
+• Quando o resolve do RedeCanais retorna 403, o addon agora testa
+  automaticamente o próximo domínio da lista e tenta novamente, sem
+  depender apenas do cache da página inicial.
+• Isso corrige o erro 403 ao reproduzir filmes quando o domínio cacheado
+  responde 200 na home mas bloqueia o endpoint de resolve.
+1.2.96
+• Corrigido erro "http_post is not defined" na resolução de stream do
+  RedeCanais. Adicionada importação ausente de http_post no módulo
+  redecanais_stream.py.
+1.2.95
+• Corrigido stream do RedeCanais com base na captura real do mitmproxy:
+  - Dominio alterado de redecanais.bingo para redecanaisby.homes
+  - Resolve agora usa POST (body vazio) em vez de GET
+  - Adicionado cookie pm_elastic_player=normal
+  - User-Agent atualizado para Firefox 162.0
+1.2.94
+• Sistema de fallback automático de domínios para RedeCanais e Doramas Online:
+  quando o domínio principal muda, o addon testa domínios alternativos e usa
+  o primeiro que estiver online, sem necessidade de reinstalação.
+• Novos arquivos: resources/lib/domain_resolver.py gerencia a lista de
+  domínios alternativos e testa conectividade automaticamente (cache 24h).
+• Modificados: redecanais_stream.py, dorama_client.py, media_server.py para
+  usar domínios dinâmicos em vez de URLs hardcoded.
+1.2.92
+• Corrigido login do app Jellyfin Android TV: a resposta de
+  /Users/AuthenticateByName passou a incluir SessionInfo com UserId,
+  UserName, Client, DeviceId e ServerId. Sem SessionInfo o cliente
+  Android TV nao conseguia completar o login e ficava em loop.
+1.2.91
+• Corrigido login do app Jellyfin Android TV: /QuickConnect/Initiate passou a
+  retornar 404 para forçar o cliente a desistir do Quick Connect e usar o
+  login direto (/Users/AuthenticateByName). O app estava preso em loop de
+  Quick Connect sem quem autorize o secret.
+1.2.90
+• Corrigido login do app Jellyfin Android TV: o endpoint /QuickConnect/Enabled passou a retornar false para forçar o fluxo de login direto (/Users/AuthenticateByName). O app estava preso em loop de Quick Connect sem quem autorize o secret.
+1.2.89
+• Interface web refeita com Vite + React, baseada na interface oficial do jellyfin-web, mas leve e otimizada para o add-on.
+• Layout responsivo com sidebar, hero, fileiras, cards com capa, busca, detalhes de series e novelas com temporadas, e player full-screen.
+• Suporte a canais e HLS VOD via hls.js, VOD por proxy com Range, capas proxy e carregamento lazy.
+• Build com bundles moderno e legado, usando o browserslist oficial do jellyfin-web (Chrome 27, Edge 18, Firefox ESR e mais).
+• Sem tela de login: o SPA consome /web/api/library e toca direto no servidor do RedeStream.
+• Compatível com TVs LG/Samsung (Chromium 68/79) e com o app Jellyfin mobile (Android 14/WebView).
+1.2.78
+• Adicionado botao de Atualizar (refresh) no cabecalho e na navegacao
+  inferior para recarregar a pagina quando algo travar na TV.
+• Melhorias de compatibilidade com TVs antigas (Chromium 68/LG/Samsung).
+1.2.77
+• Servidor detecta navegador antigo (Chromium 68, TVs LG/Samsung) via
+  User-Agent e serve o bundle legado (es2015) automaticamente. Corrige
+  tela cinza em TVs antigas que nao suportam ES modules modernas.
+1.2.76
+• Script carregado sem type="module" nem nomodule (igual a versao
+  1.2.70): <script src="/web/main.778d5353.bundle.js"></script>. O app
+  Jellyfin mobile nao carregava o script com type="module", deixando a
+  tela cinza. Agora funciona normalmente no WebView do Android 14.
+1.2.75
+• index.html referencia diretamente main.778d5353.bundle.js (padrao
+  da versao 1.2.70) para que o app Jellyfin mobile reconheca o
+  regex main.bundle.js e injete a ponte nativa no WebView.
+  Corrige tela escura/cinza no app Jellyfin para Android.
+1.2.74
+• Nome do bundle voltou para app.js (padrao original da interface web).
+  O servidor continua servindo moderno ou legado conforme o User-Agent.
+  Corrige tela cinza no app Jellyfin mobile que nao reconhecia o nome
+  main.router.bundle.js.
+1.2.73
+• Roteador de bundle corrigido: /web/main.router.bundle.js (nome que casa
+  com o regex do app Jellyfin para injetar a ponte nativa). O servidor
+  entrega o bundle moderno ou legado conforme o User-Agent. Corrige tela
+  cinza no app Jellyfin mobile (Android 14/WebView) e em TVs LG/Samsung
+  (Chromium 68).
+1.2.72
+• Roteador de bundle no servidor (porta 8096): /web/main.bundle.js detecta
+  o User-Agent e entrega o bundle moderno (Chrome 80+) ou legado (es2015
+  para Chromium 68 / TVs LG/Samsung). Corrige tela cinza em TVs antigas e
+  compatibilidade com o app Jellyfin Android TV (WebView).
+• Login simplificado no cliente Jellyfin Android TV: qualquer usuario e
+  senha (ou senha vazia) sao aceitos para conectar ao servidor RedeStream.
 1.2.69
 • Tela Minhas Mídias do Kodi: texto completo com endereço dinamico
   (ex.: "Adicione o endereço: http://192.168.0.8:8096 ao app Jellyfin"),
