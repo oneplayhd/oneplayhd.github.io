@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.3.3" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.4.0" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.inputstreamhelper"/>
@@ -16,6 +16,47 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.4.0
+• Removido cache de domínio em disco (ficava preso em domínio antigo que
+  não funcionava). O domínio agora é sempre testado na ordem da lista,
+  seguindo redirect, e guardado só em memória por 5 minutos.
+• Corrigido erro "'str' object has no attribute 'get'" na busca do
+  RedeCanais quando search.php?format=json devolve HTML.
+1.3.9
+• Corrigido domain_resolver rejeitando domínio válido do RedeCanais:
+  - O teste de resolve usa vid fictício (test.mp4) e o servidor responde 404;
+    agora qualquer resposta diferente de 403/erro de rede é aceita.
+1.3.8
+• Domain resolver reescrito para seguir redirecionamentos automaticamente:
+  - http_get/http_post agora expõem a URL final após redirect (final_url).
+  - O domínio do RedeCanais é atualizado para o endereço de destino do
+    redirect e gravado no cache, sem precisar alterar o addon.
+  - Ao falhar busca/stream, o domínio é re-resolvido e a requisição é
+    repetida automaticamente no endereço novo.
+  - Corrigido http_post ausente e validação de retorno no domain_resolver.
+  - Corrigida importação de NOVELAS_DOMAINS no novelas.py.
+1.3.7
+• Adicionado domínio redecanaisby.xyz ao topo da lista do RedeCanais.
+1.3.6
+• Corrigido HTTP 403 ao reproduzir filmes e séries do RedeCanais:
+  - Novo domínio adicionado: redecanaisby.xyz (atual)
+  - domain_resolver testa o endpoint de resolve antes de confirmar o domínio
+  - Mais domínios alternativos adicionados para o RedeCanais
+1.3.5
+• Corrigido AttributeError 'fetch_catalog' não encontrado no novelas.py:
+  - Função fetch_catalog() restaurada para carregar o catálogo de novelas.
+  - Função _get_text() restaurada para obter o nonce da página inicial do NoveFlix.
+  • Função _ajax_headers() adicionada para requisições AJAX do NoveFlix.
+1.3.4
+• Corrigido HTTP 403 ao reproduzir capítulos de novelas do NoveFlix:
+  - domain_resolver testa páginas de capítulo (não apenas a home) para
+    detectar domínios bloqueados e trocar automaticamente.
+  - Resolver do capítulos usa o mesmo fluxo do BrazucaPlay:
+    extrai payload do formulário liberar.php, faz POST com o payload,
+    captura MP4_URL / m3u8 / mpd do player.
+  - Mais domínios alternativos adicionados para o NoveFlix.
+  - Headers de requisição atualizados (User-Agent Chrome/148, Accept,
+    Sec-Fetch-*, Origin).
 1.3.3
 • Corrigido travamento na inicialização do Kodi: o domínio agora é resolvido
   apenas na primeira busca/reprodução (não no import dos módulos), evitando
