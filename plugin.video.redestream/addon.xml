@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redestream" name="RedeStream" version="1.4.0" provider-name="OnePlay Team">
+<addon id="plugin.video.redestream" name="RedeStream" version="1.4.1" provider-name="OnePlay Team">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.inputstreamhelper"/>
@@ -16,6 +16,13 @@
         <disclaimer lang="en">This add-on only uses TMDB for metadata. No content is hosted by the add-on.</disclaimer>
         <disclaimer lang="pt_BR">Este add-on usa apenas o TMDB para metadados. Nenhum conteúdo é hospedado pelo add-on.</disclaimer>
         <news>
+1.4.1
+• Adicionado fallback de streams via addon Stremio FenixFlix (FenixHub):
+  - Usado automaticamente quando o RedeCanais falha ou não encontra stream.
+  - Prioridade de qualidade: 1080p > 720p > 480p/sd > cam, dublado.
+  - Funciona na reprodução, no espelhamento (Chromecast/DLNA), no Jellyfin
+    e no servidor de mídia.
+• Removido o botão/menu "Novelas" da página inicial do addon.
 1.4.0
 • Removido cache de domínio em disco (ficava preso em domínio antigo que
   não funcionava). O domínio agora é sempre testado na ordem da lista,
